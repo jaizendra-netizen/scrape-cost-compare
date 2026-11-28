@@ -1,0 +1,16 @@
+{
+  "name": "jaizendra-netizen/scrape-cost-compare",
+  "description": "PHP CLI that prices scraping records, SERP and unblocker requests, residential proxy GB and compute units on Apify and Bright Data from published rates.",
+  "type": "project",
+  "license": "MIT",
+  "homepage": "https://www.onegtmlab.dev/tool-directory/compare/apify-vs-brightdata",
+  "require": {
+    "php": ">=8.1"
+  },
+  "bin": [
+    "bin/scrape-cost-compare"
+  ],
+  "scripts": {
+    "test": "php tests/run.php"
+  }
+}
