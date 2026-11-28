@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scrape-cost-compare | OneGTMLab</title>
+<meta name="description" content="PHP CLI that prices scraping records, SERP and unblocker requests, residential proxy GB and compute units on Apify and Bright Data from published rates.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">scrape-cost-compare</h1>
+<p dir="auto">A small PHP command-line calculator for the question behind the comparison<br>
+<a href="https://www.onegtmlab.dev/tool-directory/compare/apify-vs-brightdata">Apify vs Bright Data: Scraping APIs, Pricing and MCP</a>:<br>
+what would my scraping volume cost on each platform at the published rates?</p>
+<p dir="auto">It uses only the rates that page states, <strong>read 25 Oct 2026 (USD)</strong>. Vendors change prices, so check their own pricing before<br>
+you buy. PHP 8.1 or later, no dependencies.</p>
+<h2 dir="auto">What it does</h2>
+<p dir="auto">From the page:</p>
+<ul dir="auto">
+<li>Bright Data Scraper API: $1.50 per 1,000 records pay as you go, or $499 a month for 384,000 records and then $1.30 per<br>
+1,000. Web Unlocker and SERP API: $1.50 per 1,000 requests, or $499 for about 380,000 and then $1.30 per 1,000.</li>
+<li>Apify: price is set per Actor; compute units cost $0.20 on Free and Starter, $0.16 on Scale and $0.13 on Business. SERP<br>
+proxy is $2.50 per 1,000 on Free and Starter and $1.70 on Business; unblocker is $1.50 per 1,000 on Free and Starter and<br>
+$1 on Business. The page states no SERP or unblocker rate for Scale, so the tool says so instead of guessing.</li>
+<li>Residential proxy: $8 per GB on both (Apify Business $7); Bright Data's $499 plan covers 141 GB, and above that the page<br>
+states no plan rate.</li>
+</ul>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">php bin/scrape-cost-compare records --count 200000
+php bin/scrape-cost-compare serp --requests 50000 --plan starter
+php bin/scrape-cost-compare proxy --gb 100
+php bin/scrape-cost-compare compute --units 400 --plan scale</pre></div>
+<p dir="auto">Apify plan fees and the usage they include are not modelled; compare them on the page.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">php tests/run.php</pre></div>
+<p dir="auto">The tests check every rate above (for example 200,000 records: $300 pay as you go against $499 on the plan; 100 compute<br>
+units: $20, $16 and $13 on Starter, Scale and Business). All volumes in <code class="notranslate">examples/</code> are made up. Price is one input among<br>
+several; free tiers, rate limits, webhooks and MCP servers are covered on the page. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/scrape-cost-compare">github.com/jaizendra-netizen/scrape-cost-compare</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "scrape-cost-compare",
+  "description": "PHP CLI that prices scraping records, SERP and unblocker requests, residential proxy GB and compute units on Apify and Bright Data from published rates.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
